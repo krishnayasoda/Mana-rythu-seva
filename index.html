@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>మన రైతు సేవ</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: #f1f8ed;
+  color: #23402a;
+}
+
+header {
+  background: #176b38;
+  color: white;
+  text-align: center;
+  padding: 25px 12px;
+}
+
+header h1 {
+  font-size: 28px;
+}
+
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  padding: 18px;
+  margin: 15px 0;
+  border-radius: 14px;
+  box-shadow: 0 2px 9px #0001;
+}
+
+h2 {
+  color: #176b38;
+}
+
+button {
+  background: #176b38;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 13px 17px;
+  font-size: 16px;
+  margin: 5px 2px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #aaa;
+  border-radius: 9px;
+  font-size: 16px;
+}
+
+.service {
+  display: block;
+  text-decoration: none;
+  color: #176b38;
+  background: #e9f5e9;
+  padding: 13px;
+  margin: 9px 0;
+  border-radius: 9px;
+}
+
+#answer {
+  background: #eff8ef;
+  padding: 13px;
+  border-radius: 9px;
+  line-height: 1.7;
+}
+
+footer {
+  background: #176b38;
+  color: white;
+  text-align: center;
+  padding: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌾 మన రైతు సేవ</h1>
+  <p>భారతీయ రైతుల కోసం తెలుగు వ్యవసాయ సహాయం</p>
+</header>
+
+<main>
+
+<div class="card">
+  <h2>🙏 నమస్కారం రైతన్నా!</h2>
+  <p>
+    మీ వ్యవసాయ సందేహాలను తెలుగులో అడగండి.
+    మీకు ఉపయోగకరమైన సమాచారం అందిస్తాము.
+  </p>
+</div>
+
+<div class="card">
+
+  <h2>🎤 రైతు Voice Assistant</h2>
+
+  <p>మైక్రోఫోన్ నొక్కి తెలుగులో మాట్లాడండి.</p>
+
+  <button onclick="listen()">
+    🎙️ మాట్లాడండి
+  </button>
+
+  <p id="status">మీ ప్రశ్న కోసం ఎదురుచూస్తున్నాను.</p>
+
+  <input
+    id="question"
+    placeholder="మీ ప్రశ్న ఇక్కడ రాయండి"
+  >
+
+  <button onclick="ask()">
+    ప్రశ్న అడగండి
+  </button>
+
+  <h3>మీ ప్రశ్న:</h3>
+  <p id="asked">ఇంకా ప్రశ్న అడగలేదు.</p>
+
+  <h3>సమాధానం:</h3>
+  <p id="answer">మీ సమాధానం ఇక్కడ కనిపిస్తుంది.</p>
+
+  <button onclick="speak()">
+    🔊 సమాధానం వినండి
+  </button>
+
+</div>
+
+<div class="card">
+
+  <h2>🌱 వ్యవసాయ సేవలు</h2>
+
+  <a class="service"
+     href="https://agmarknet.gov.in/">
+     🌾 మార్కెట్ ధరలు
+  </a>
+
+  <a class="service"
+     href="https://mausam.imd.gov.in/">
+     🌦️ వాతావరణ సమాచారం
+  </a>
+
+  <a class="service"
+     href="https://pmkisan.gov.in/">
+     💰 PM-KISAN పథకం
+  </a>
+
+  <a class="service"
+     href="https://pmfby.gov.in/">
+     🌿 పంట బీమా
+  </a>
+
+  <a class="service"
+     href="https://agriwelfare.gov.in/">
+     🚜 వ్యవసాయ శాఖ సమాచారం
+  </a>
+
+</div>
+
+<div class="card">
+
+  <h2>🌾 ముఖ్యమైన పంటలు</h2>
+
+  <p>
+    వరి | పత్తి | మిరప | వేరుశనగ | మొక్కజొన్న
+  </p>
+
+  <p>
+    పంటల సాగు, తెగుళ్లు, ఎరువుల గురించి
+    వ్యవసాయ నిపుణుల సలహాలు పొందండి.
+  </p>
+
+</div>
+
+<div class="card">
+
+  <h2>📞 రైతులకు సూచన</h2>
+
+  <p>
+    పంటలకు మందులు లేదా ఎరువులు ఉపయోగించే ముందు
+    స్థానిక వ్యవసాయ అధికారుల సలహా తీసుకోండి.
+  </p>
+
+</div>
+
+</main>
+
+<footer>
+  <h3>🌾 మన రైతు సేవ 🌾</h3>
+  <p>రైతు సంక్షేమమే మన లక్ష్యం</p>
+</footer>
+
+<script>
+
+let lastAnswer = "";
+
+function listen() {
+
+  const SR =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!SR) {
+    document.getElementById("status").innerText =
+      "Voice recognition అందుబాటులో లేదు. ప్రశ్న టైప్ చేయండి.";
+    return;
+  }
+
+  const recognition = new SR();
+
+  recognition.lang = "te-IN";
+  recognition.interimResults = false;
+
+  document.getElementById("status").innerText =
+    "వింటున్నాను... మాట్లాడండి.";
+
+  recognition.onresult = function(event) {
+
+    document.getElementById("question").value =
+      event.results[0][0].transcript;
+
+    document.getElementById("status").innerText =
+      "మీ ప్రశ్న గుర్తించబడింది.";
+
+    ask();
+  };
+
+  recognition.onerror = function() {
+
+    document.getElementById("status").innerText =
+      "మళ్లీ ప్రయత్నించండి లేదా టైప్ చేయండి.";
+
+  };
+
+  recognition.start();
+}
+
+function ask() {
+
+  let q = document.getElementById("question")
+    .value.trim().toLowerCase();
+
+  if (!q) {
+    alert("దయచేసి ప్రశ్న అడగండి.");
+    return;
+  }
+
+  document.getElementById("asked").innerText = q;
+
+  let a =
+    "ఈ ప్రశ్నకు సమాచారం ఇంకా అందుబాటులో లేదు. మీ సమీప వ్యవసాయ అధికారిని సంప్రదించండి.";
+
+  if (q.includes("వరి")) {
+
+    a =
+      "వరి సాగులో నేల, నీటి లభ్యత, వాతావరణం ముఖ్యమైనవి. మీ ప్రాంతానికి అనుకూలమైన రకం కోసం వ్యవసాయ అధికారిని సంప్రదించండి.";
+
+  }
+
+  else if (q.includes("పత్తి")) {
+
+    a =
+      "పత్తి పంటను తరచుగా పరిశీలించండి. పురుగులు లేదా వ్యాధి లక్షణాలు కనిపిస్తే వ్యవసాయ నిపుణుల సలహా పొందండి.";
+
+  }
+
+  else if (q.includes("మిరప")) {
+
+    a =
+      "మిరప పంటలో ఆకులు, కాండం, కాయలను పరిశీలించండి. సమస్య కనిపిస్తే వ్యవసాయ నిపుణుల సహాయం తీసుకోండి.";
+
+  }
+
+  else if (q.includes("వేరుశనగ")) {
+
+    a =
+      "వేరుశనగ పంటకు నేల స్వభావం, విత్తే సమయం, నీటి నిర్వహణ ముఖ్యమైనవి. స్థానిక వ్యవసాయ సలహాలు పాటించండి.";
+
+  }
+
+  else if (
+    q.includes("వర్షం") ||
+    q.includes("వాతావరణం")
+  ) {
+
+    a =
+      "తాజా వాతావరణ సమాచారం కోసం భారత వాతావరణ శాఖ అధికారిక వెబ్‌సైట్ చూడండి.";
+
+  }
+
+  else if (
+    q.includes("ధర") ||
+    q.includes("మార్కెట్")
+  ) {
+
+    a =
+      "పంటల మార్కెట్ ధరల కోసం Agmarknet అధికారిక వెబ్‌సైట్ చూడండి.";
+
+  }
+
+  else if (q.includes("పథకం")) {
+
+    a =
+      "రైతుల ప్రభుత్వ పథకాల కోసం PM-KISAN మరియు వ్యవసాయ శాఖ అధికారిక వెబ్‌సైట్లు చూడండి.";
+
+  }
+
+  else if (
+    q.includes("నమస్కారం") ||
+    q.includes("హలో")
+  ) {
+
+    a =
+      "నమస్కారం రైతన్నా! మన రైతు సేవకు స్వాగతం. మీ వ్యవసాయ ప్రశ్న అడగండి.";
+
+  }
+
+  lastAnswer = a;
+
+  document.getElementById("answer").innerText = a;
+
+}
+
+function speak() {
+
+  if (!lastAnswer) {
+    alert("ముందుగా ప్రశ్న అడగండి.");
+    return;
+  }
+
+  if (!window.speechSynthesis) {
+    alert("Voice playback అందుబాటులో లేదు.");
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  let msg = new SpeechSynthesisUtterance(lastAnswer);
+
+  msg.lang = "te-IN";
+  msg.rate = 0.9;
+
+  speechSynthesis.speak(msg);
+
+}
+
+</script>
+
+</body>
+</html>
